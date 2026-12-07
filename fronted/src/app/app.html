@@ -1,0 +1,96 @@
+
+<div class="container">
+
+  <h1>Gestor de inventario</h1>
+  <p>Administración de productos</p>
+
+  <button (click)="nuevoRegistro()">
+    Agregar producto
+  </button>
+
+  <!-- BUSCADOR -->
+  <div class="buscador">
+
+    <input
+      type="number"
+      placeholder="Ingrese el ID del producto"
+      [(ngModel)]="idBusqueda"
+      min="1"
+    >
+
+    <button (click)="buscarProducto()">
+      Buscar
+    </button>
+
+    <button type="button" (click)="idBusqueda = 0; cargarProductos()">
+      Mostrar todos
+    </button>
+
+  </div>
+
+  <!-- FORMULARIO -->
+  @if (mostrarFormulario) {
+
+    <form (ngSubmit)="editando ? actualizarProducto() : agregarProducto()">
+
+      <h2>{{ editando ? 'Editar producto' : 'Registrar producto' }}</h2>
+
+      <input type="text" name="nombre" placeholder="Nombre"
+        [(ngModel)]="nuevoProducto.nombre" required>
+
+      <input type="text" name="descripcion" placeholder="Descripción"
+        [(ngModel)]="nuevoProducto.descripcion">
+
+      <input type="number" name="precio" placeholder="Precio"
+        [(ngModel)]="nuevoProducto.precio" min="0" required>
+
+      <input type="number" name="cantidad" placeholder="Cantidad"
+        [(ngModel)]="nuevoProducto.cantidad" min="0" required>
+
+      <button type="submit">
+        {{ editando ? 'Actualizar' : 'Guardar' }}
+      </button>
+
+      <button type="button"
+        (click)="mostrarFormulario = false; limpiarFormulario(); editando = false">
+        Cancelar
+      </button>
+
+    </form>
+  }
+
+  <!-- TABLA -->
+  <table>
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>Nombre</th>
+        <th>Descripción</th>
+        <th>Precio</th>
+        <th>Cantidad</th>
+        <th>Acciones</th>
+      </tr>
+    </thead>
+
+    <tbody>
+      @for (producto of productos; track producto.id) {
+        <tr>
+          <td>{{ producto.id }}</td>
+          <td>{{ producto.nombre }}</td>
+          <td>{{ producto.descripcion }}</td>
+          <td>{{ producto.precio }}</td>
+          <td>{{ producto.cantidad }}</td>
+          <td>
+            <button (click)="editarProducto(producto)">Editar</button>
+            <button (click)="eliminarProducto(producto.id)">Eliminar</button>
+          </td>
+        </tr>
+      } @empty {
+        <tr>
+          <td colspan="6">No hay productos registrados.</td>
+        </tr>
+      }
+    </tbody>
+  </table>
+
+</div>

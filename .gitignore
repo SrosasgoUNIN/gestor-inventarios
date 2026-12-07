@@ -1,0 +1,10 @@
+# Angular
+fronted/node_modules/
+fronted/dist/
+fronted/.angular/
+
+# Java
+*.class
+
+# Configuración local
+.env
